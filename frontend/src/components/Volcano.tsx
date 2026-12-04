@@ -88,7 +88,7 @@ export function Volcano({ temp, mood }: Props) {
         )}
       </svg>
       <div className="temp" style={{ color }}>
-        {temp ?? '—'}
+        {temp ?? '?'}
         <span className="temp-unit">°</span>
       </div>
     </div>
