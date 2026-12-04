@@ -157,13 +157,13 @@ async function invoke<T>(
     const sim = await server.simulateTransaction(tx)
     if (rpc.Api.isSimulationError(sim)) throw sim.error
 
-    const res = sim.transactionData.build().resources()
+    const res = sim.transactionData.build().resources
     const bumpedFee = Math.ceil(Number(sim.minResourceFee) * 1.25) + 10_000
     sim.transactionData
       .setResources(
-        Math.ceil(res.instructions() * 1.25),
-        res.diskReadBytes(),
-        res.writeBytes() + 64,
+        Math.ceil(res.instructions * 1.25),
+        res.diskReadBytes,
+        res.writeBytes + 64,
       )
       .setResourceFee(bumpedFee)
     sim.minResourceFee = String(bumpedFee)
@@ -180,7 +180,7 @@ async function invoke<T>(
     onStatus?.('Enviando a Testnet…')
     const sent = await server.sendTransaction(signed)
     if (sent.status === 'ERROR') {
-      throw new Error(`Transacción rechazada: ${sent.errorResult?.result().switch().name ?? ''}`)
+      throw new Error('La red rechazó la transacción. Revisá tu saldo de XLM en Testnet.')
     }
 
     onStatus?.('Esperando el ledger…')
