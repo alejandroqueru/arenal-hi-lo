@@ -1,0 +1,19 @@
+name: Contract tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['contracts/**', 'Cargo.*', '.github/workflows/contract.yml']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test
+      - run: cargo build --target wasm32v1-none --release
