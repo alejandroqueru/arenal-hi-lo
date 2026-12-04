@@ -4,3 +4,11 @@ target
 # Local settings
 .soroban
 .stellar
+
+# Soroban test snapshots
+test_snapshots/
+
+# Frontend
+node_modules/
+dist/
+.env.local
